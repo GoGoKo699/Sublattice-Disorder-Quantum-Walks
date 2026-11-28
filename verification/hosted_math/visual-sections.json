@@ -1,0 +1,16 @@
+{
+  "README.md": [
+    "Run the finite walk"
+  ],
+  "science/model.md": [
+    "Operations used by the walk"
+  ],
+  "science/resources.md": [
+    "Parameters and time grid",
+    "Restarts, reset and output",
+    "Sparse queries, known gates and workspace"
+  ],
+  "learning/CHILDS_BRIDGE.md": [
+    "6. A complete three-site example"
+  ]
+}
