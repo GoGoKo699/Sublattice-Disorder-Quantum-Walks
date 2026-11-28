@@ -32,9 +32,17 @@ Zero-eigenvalue components are omitted by the pseudoinverses. The estimate contr
 | Additional elementary gates | $`\widetilde O(n^5\log(1/\delta))`$ |
 | Logical workspace for oracle simulation | $`O(n)`$ qubits |
 
-The walk prepares the known entrance label, samples an evolution time, evolves under the same disordered $`H`$, measures a vertex, and checks exit membership. It learns or cancels no onsite potential. Finite random bits, value precision, simulation error, reset, output and oracle implementation are charged in the [resource account](science/resources.md). These are upper bounds, not optimal exponents.
+The procedure keeps the onsite potential in the evolution under the prescribed $`H`$. The resource table gives sufficient upper bounds.
 
 The quantum guarantee is uniform over the permitted positive odd-site potentials. The classical comparison uses independent binary potentials, random labels and random local ports. Such potentials supply no hidden direction or layer information. Arbitrary adaptive classical algorithms require exponentially many queries on the specified hard distribution; the [classical account](science/classical_lower.md) gives the exact probability bound and its inherited graph-exploration method.
+
+## Run the finite walk
+
+1. **Set the time grid and retry cap.** Use the depth, known positive potential bounds and target failure probability to compute the [dyadic time grid](science/resources.md#parameters-and-time-grid), [simulation tolerances](science/resources.md#potential-values-and-simulation-accuracy), and [run cap](science/resources.md#restarts-reset-and-output).
+2. **Prepare, evolve, and measure.** Prepare the supplied entrance label in the vertex register. Draw a fresh uniform grid index with fair classical bits. Evolve under the same fixed disordered Hamiltonian for that duration. For a digital circuit, use the [sparse simulation](science/resources.md#sparse-queries-known-gates-and-workspace) with the supplied reversible neighbor and onsite-value queries. Measure the vertex in the label basis.
+3. **Check the output and reset after a miss.** Apply the supplied exact exit predicate to the measured label. Return the first confirmed exit label. Reset and retry after a miss, up to the run cap, then report failure if no run succeeds.
+
+Charge every attempt, including misses, plus the supplied query implementation, finite random bits, arithmetic precision, reset and output.
 
 ## Read the science
 
